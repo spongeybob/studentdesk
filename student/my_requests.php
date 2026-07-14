@@ -3,6 +3,9 @@ require_once '../includes/auth.php';
 require_login();
 require_once '../config/db.php';
 
+// get only the request that belong to the logged in student
+// the JOIN pulls the service name form the services table, because the 
+// request table only stores the service id number, not its name
 $stmt = mysqli_prepare($conn, "
     SELECT
         requests.id,
