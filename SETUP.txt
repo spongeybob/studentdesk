@@ -1,0 +1,104 @@
+STUDENTDESK - STUDENT SERVICE REQUEST SYSTEM
+CCS0043 - Application Development and Emerging Technologies
+Section TB22
+
+=====================================================================
+WHAT THIS SYSTEM IS
+=====================================================================
+StudentDesk is a transactional web system built with native PHP and
+MySQL. Students log in and submit a request for a school service (for
+example a Certificate of Enrollment or an ID Replacement) and follow
+its status. The admin logs in, sees all requests, updates the status
+of each one, leaves a note for the student, and manages the list of
+services.
+
+There are two kinds of users: student and admin. The system decides
+which pages you see based on which one you log in as.
+
+=====================================================================
+HOW TO RUN IT (XAMPP)
+=====================================================================
+1. Install XAMPP and open the XAMPP Control Panel.
+2. Click Start on Apache, then Start on MySQL. Both must turn green.
+3. Copy the whole "studentdesk" folder into the XAMPP htdocs folder:
+       C:\xampp\htdocs\studentdesk
+   When it is correct, this file exists:
+       C:\xampp\htdocs\studentdesk\login.php
+4. Open http://localhost/phpmyadmin in a browser.
+5. Click the phpMyAdmin logo (top left) so that NO database is selected.
+6. Click the Import tab, click Choose File, and pick:
+       C:\xampp\htdocs\studentdesk\db.sql
+   Scroll down and click Import (or Go).
+   Wait for the green "Import has been successfully finished" message.
+   This creates the database, the 3 tables, and the sample data.
+7. Open http://localhost/studentdesk/ in the browser.
+
+NOTE: Only import db.sql ONCE. If you import it a second time you will
+get an error saying the table already exists. To start over, drop the
+studentdesk database in phpMyAdmin first, then import again.
+
+=====================================================================
+SAMPLE LOGINS
+=====================================================================
+   Admin:    username  admin     password  admin123
+   Student:  username  juan      password  student123
+             (maria and andrea also work, same password)
+
+=====================================================================
+DATABASE (3 tables)
+=====================================================================
+   users     - id, role (student/admin), name, username,
+               password_hash, email
+   services  - id, name, description, is_active
+   requests  - id, user_id, service_id, details, status, admin_note,
+               date_submitted, date_updated
+
+   How they connect:
+     requests.user_id    points to users.id     (who asked)
+     requests.service_id points to services.id  (what they asked for)
+
+   The 5 status values:
+     Pending, In Process, Ready, Released, Rejected
+
+=====================================================================
+FILE STRUCTURE
+=====================================================================
+   config/db.php        database connection ($conn)
+   includes/auth.php    login check and admin-only check
+   includes/header.php  top of every page
+   includes/sidebar.php left menu (different for student and admin)
+   includes/footer.php  bottom of every page
+   includes/helpers.php status colour badge and safe-output helper
+   assets/style.css     the theme (deep teal)
+   login.php            login page
+   logout.php           ends the session
+   index.php            sends you to the right place
+
+   student/dashboard.php     count of your own requests per status
+   student/new_request.php   form to submit a request
+   student/my_requests.php   list of your own requests
+   student/view_request.php  one request, its status and admin note
+
+   admin/dashboard.php       count of all requests per status
+   admin/requests.php        all requests, with filters
+   admin/view_request.php    change a status, leave a note
+   admin/services.php        list of services
+   admin/add_service.php     add a service
+   admin/edit_service.php    edit a service
+   admin/delete_service.php  delete a service (asks to confirm)
+
+   db.sql               the database, with sample data
+
+=====================================================================
+IF SOMETHING GOES WRONG
+=====================================================================
+ - "Table studentdesk.users doesn't exist"
+       db.sql was not imported. Do step 4 to 6 again.
+ - The page shows PHP code as plain text
+       You opened the file directly. You must open it through
+       http://localhost/studentdesk/ , not by double-clicking it.
+ - Blank white page
+       A PHP error is hidden. Check C:\xampp\apache\logs\error.log
+ - Apache will not turn green
+       Another program is using port 80 (often Skype). Close it and
+       start Apache again.
