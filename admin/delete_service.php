@@ -19,6 +19,8 @@ if (!$service) {
 
 // confirmed - actually delete
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm'])) {
+    // DELETE - this only runs after the admin has confirmed on the previous
+    //screeen, so a sevice can never be deleted just by opening a link
     $stmt = mysqli_prepare($conn, "DELETE FROM services WHERE id = ?");
     mysqli_stmt_bind_param($stmt, "i", $id);
     mysqli_stmt_execute($stmt);
