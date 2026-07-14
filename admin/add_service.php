@@ -13,6 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name === '') {
         $error = 'Service name is required.';
     } else {
+        // CREATE - add the new service to the database
+        // is_active decides whether students can see it in their dropdown
         $stmt = mysqli_prepare($conn, "INSERT INTO services (name, description, is_active) VALUES (?, ?, ?)");
         mysqli_stmt_bind_param($stmt, "ssi", $name, $description, $is_active);
         mysqli_stmt_execute($stmt);
