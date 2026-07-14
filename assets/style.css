@@ -1,0 +1,178 @@
+/* StudentDesk - simple shared theme (deep teal) */
+
+:root {
+    --teal: #0D9488;
+    --teal-dark: #0F766E;
+    --sidebar: #0F2E2B;
+    --bg: #F4F5F6;
+    --text: #1F2933;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+}
+
+a { color: var(--teal-dark); }
+
+h1, h2, h3 { font-family: 'Poppins', Arial, sans-serif; }
+
+/* layout */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 230px;
+    background: var(--sidebar);
+    color: #CFE8E3;
+    padding: 18px 14px;
+    flex-shrink: 0;
+}
+
+.sidebar .brand {
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFFFFF;
+    padding: 6px 10px 18px;
+}
+
+.sidebar nav a {
+    display: block;
+    color: #CFE8E3;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+.sidebar nav a:hover { background: rgba(255, 255, 255, 0.08); }
+.sidebar nav a.active { background: var(--teal); color: #FFFFFF; }
+.sidebar nav a.logout { margin-top: 18px; }
+
+.content { flex: 1; display: flex; flex-direction: column; }
+
+.topbar {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar-title { font-weight: 600; }
+.topbar .user { color: var(--muted); font-size: 14px; }
+
+.page-body { padding: 24px; }
+
+.page-title { font-size: 22px; margin: 0 0 18px; }
+
+/* summary cards */
+.cards { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 22px; }
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    min-width: 130px;
+}
+
+.card-label { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.card-number { font-family: 'Poppins', Arial, sans-serif; font-size: 26px; }
+
+/* tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    text-align: left;
+    padding: 11px 13px;
+    border-bottom: 1px solid #EEF0F2;
+    font-size: 14px;
+}
+
+th { background: #F3F4F6; font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+
+/* buttons */
+.btn {
+    display: inline-block;
+    background: var(--teal);
+    color: #FFFFFF;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn:hover { background: var(--teal-dark); }
+.btn-block { width: 100%; }
+.btn-light { background: #FFFFFF; border: 1px solid #D1D5DB; color: var(--text); }
+.btn-danger { background: #DC2626; }
+.btn-danger:hover { background: #B91C1C; }
+.btn-sm { padding: 5px 10px; font-size: 13px; }
+
+/* forms */
+.form-card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; padding: 20px; max-width: 560px; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 14px; margin-bottom: 5px; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #D1D5DB;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+textarea { min-height: 90px; resize: vertical; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+/* status badges */
+.badge { padding: 3px 9px; border-radius: 999px; font-size: 12px; color: #FFFFFF; white-space: nowrap; }
+.badge.pending   { background: #6B7280; }
+.badge.inprocess { background: #2563EB; }
+.badge.ready     { background: #D97706; }
+.badge.released  { background: #16A34A; }
+.badge.rejected  { background: #DC2626; }
+
+/* login page */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sidebar);
+    padding: 20px;
+}
+
+.login-card { background: #FFFFFF; padding: 28px; border-radius: 10px; width: 320px; }
+.login-card h1 { font-size: 20px; margin: 0 0 18px; text-align: center; }
+.error { background: #FDE8E8; color: #B91C1C; padding: 9px 11px; border-radius: 6px; font-size: 14px; margin-bottom: 14px; }
+
+/* small screens */
+@media (max-width: 720px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: auto; }
+    .sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; }
+    .sidebar nav a { margin-bottom: 0; }
+    .sidebar nav a.logout { margin-top: 0; }
+}
