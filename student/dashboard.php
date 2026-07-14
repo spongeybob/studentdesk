@@ -3,6 +3,8 @@ require_once '../includes/auth.php';
 require_login();
 
 require_once '../config/db.php';
+// start every status at zero, so a status with no request still shows 0 
+// instead of being missing form the dashboard
 
 $counts = [
     'Pending' => 0,
