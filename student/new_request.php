@@ -8,6 +8,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $service_id = $_POST['service_id'];
     $details = trim($_POST['details']);
 
+    // save the new request into the database
+    //the status always starts as pending, and the user_id comes from the
+    // session, not the form, so a student cannot submit as somebody alse
     $stmt = mysqli_prepare($conn, "INSERT INTO requests (user_id, service_id, details, status, date_submitted) VALUES (?, ?, ?, 'Pending', NOW())");
     mysqli_stmt_bind_param($stmt, "iis", $_SESSION['user_id'], $service_id, $details);
     mysqli_stmt_execute($stmt);
