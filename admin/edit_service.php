@@ -26,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name === '') {
         $error = 'Service name is required.';
     } else {
+        // UPDATE - save the changes back to the same service row
         $stmt = mysqli_prepare($conn, "UPDATE services SET name = ?, description = ?, is_active = ? WHERE id = ?");
         mysqli_stmt_bind_param($stmt, "ssii", $name, $description, $is_active, $id);
         mysqli_stmt_execute($stmt);
